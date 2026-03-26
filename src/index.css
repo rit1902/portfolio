@@ -1,0 +1,311 @@
+:root {
+  /* Indian Heritage Theme */
+  --bg-color: #2d0a0a; /* Deep Maroon */
+  --bg-light: #fdf5e6; /* Old Lace / Cream */
+  --text-primary: #ffffff;
+  --text-secondary: #d4af37; /* Antique Gold */
+  
+  --emerald-green: #06402b;
+  --maroon-deep: #4a0e0e;
+  --gold-antique: #d4af37;
+  
+  --warm-accent: #c04000; /* Mahogany/Saffron tint */
+  --dark-accent: #1a0505;
+  --sand: #f0e6d2;
+  
+  --water-glass: rgba(255, 255, 255, 0.04); 
+  --water-border: rgba(212, 175, 55, 0.4); /* Gold Tinted Border stronger */
+  --glass-blur: blur(4px) saturate(120%);
+  
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 8vw; /* Matches section side padding for perfect vertical alignment */
+}
+
+/* Base "Water Glass" Card replacing solid pastel cards */
+.pastel-card {
+  background: var(--water-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-md), inset 0 0 10px rgba(255, 255, 255, 0.2);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--water-border);
+  z-index: 1;
+  will-change: transform, backdrop-filter;
+}
+
+.glass-bubbles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -20px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubble-float linear infinite;
+}
+
+@keyframes bubble-float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-500px) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.water-drop {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(1px);
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.1), 0 0 5px rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pastel-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-lg), inset 0 0 30px rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Refractive "Sheen" effect on hover */
+.pastel-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(45deg);
+  pointer-events: none;
+  transition: all 0.7s ease;
+}
+
+.pastel-card:hover::after {
+  left: 100%;
+}
+
+/* Water Glass Variations using specific pastel tints */
+.card-mint { background: rgba(137, 171, 146, 0.3); }
+.card-dark { background: rgba(36, 53, 42, 0.4); color: white; border-color: rgba(255,255,255,0.2); }
+.card-brown { background: rgba(150, 107, 83, 0.3); }
+.card-sand { background: rgba(214, 195, 166, 0.4); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--emerald-green);
+  color: white;
+  box-shadow: 0 10px 20px rgba(6, 64, 43, 0.2);
+}
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(6, 64, 43, 0.4);
+  background: var(--gold-antique);
+  color: var(--bg-color);
+}
+
+.btn-secondary {
+  background: var(--water-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-primary);
+  border: 1.5px solid var(--water-border);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold-antique);
+  transform: translateY(-4px);
+}
+
+.pastel-nav {
+  background: rgba(45, 10, 10, 0.95); /* Deep Maroon */
+  backdrop-filter: blur(20px);
+  border-bottom: 1.5px solid var(--gold-antique);
+}
+
+section {
+  padding: 8rem 0; /* Horizontal padding now handled by .container */
+  position: relative;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--sand) 0%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3.5rem;
+  margin-bottom: 4rem;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-glass-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08); /* Minimal glass for subtle nav */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--sand);
+  transform: translateY(-2px) scale(1.05);
+  color: var(--sand) !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: flex !important;
+    gap: 2.5rem;
+  }
+  .mobile-toggle {
+    display: none !important;
+  }
+}
+
+.desktop-nav {
+  display: none;
+}
+.mobile-toggle {
+  display: block;
+  color: var(--gold-antique);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  padding-top: 5rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  border-radius: 9999px;
+  background: var(--water-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--gold-antique); /* Brilliant Gold for visibility */
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  border: 1.5px solid var(--water-border);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: flex-start;
+  margin-top: 3rem;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-antique);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--warm-accent);
+}
